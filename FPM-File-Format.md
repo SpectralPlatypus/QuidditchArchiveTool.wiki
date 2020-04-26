@@ -57,13 +57,15 @@ All values are in Little Endian format.
 | First File Addr |  4 bytes | Absolute position of first file header. File headers are laid out sequentially |
 | NULL  | 4 bytes   | Literal 0x0 |
 
-### File Position Header
+### File Entry Header
 | Field  | Size | Description |
 | ------------- | ------------- | ------------- |
 | Unknown  | 32 bytes  | Garbage Data? |
 | File Address | 4 bytes | Number of files in this subdirectory |
 | NULL  | 4 bytes   | Literal 0x0 |
 | Unknown | 4 bytes   | ? |
+| Texture Index | 2 byte | 0-based index of the texture (From Texture Struct List) |
+| 0x3f80 | 2 byte | Literal 0x3f80 |
 
 ## Payload Layout
 
@@ -77,7 +79,7 @@ All values are in Little Endian format.
 | Field  | Size | Description |
 | ------------- | ------------- | ------------- |
 | 0x32 | 4 bytes | Literal 0x32 |
-| Partial File Length  | 4 bytes | File Length from Header upto start of Triangle Strip List |
+| Face Data Offset  | 4 bytes | Start Offset of Triangle Strip List |
 | 0x121 | 2 bytes   | Literal 0x121 |
 | Face Struct Count | 2 byte | Number of Entries representing Tstrips (2-byte each)
 | Vertex Struct Len | 1 byte | Length of each vertex struct entry. 0x24 in most files, with the exception of Bludgeon file where it's 0x20 |
